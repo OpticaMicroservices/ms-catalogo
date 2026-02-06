@@ -22,3 +22,55 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# ========== MAVEN ==========
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ========== INTELLIJ IDEA ==========
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ========== ECLIPSE ==========
+.classpath
+.project
+.settings/
+bin/
+
+# ========== VISUAL STUDIO CODE ==========
+.vscode/
+
+# ========== NETBEANS ==========
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ========== SPRING BOOT ==========
+
+*.gz
+spring-boot-devtools.properties
+
+# ========== SISTEMA OPERATIVO ==========
+.DS_Store
+Thumbs.db
+
+# ========== ARCHIVOS SENSIBLES ==========
+application-local.yml
+application-dev.yml
+*.key
+*.pem
+

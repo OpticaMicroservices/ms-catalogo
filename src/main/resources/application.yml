@@ -1,0 +1,121 @@
+# ============================================================
+# CONFIGURACIÓN LOCAL DE MS-CATALOGO
+# Esta configuración se usa cuando NO hay Config Server disponible
+# ============================================================
+
+server:
+  port: 8081
+
+spring:
+  # ========== BASE DE DATOS ==========
+  datasource:
+    url: jdbc:mysql://localhost:3306/catalogo_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Konecta1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  # ========== JPA/HIBERNATE ==========
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: true
+
+  # ========== RABBITMQ ==========
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    connection-timeout: 30000
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 3000
+          max-attempts: 3
+          multiplier: 2.0
+
+# ========== EUREKA CLIENT ==========
+eureka:
+  client:
+    enabled: true  # Cambiar a true cuando Eureka Server esté disponible
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+# ========== SWAGGER/OPENAPI ==========
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: true
+
+# ========== ACTUATOR ==========
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# ========== LOGGING ==========
+logging:
+  level:
+    pe.edu.cibertec.catalogo: DEBUG
+    org.springframework.web: INFO
+    org.springframework.amqp: DEBUG
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# ========== INFO ==========
+info:
+  app:
+    name: ms-catalogo
+    description: Microservicio de Catálogo - Gestión de Productos, Marcas y Categorías
+    version: 1.0.0
+    team: Integrante 3 - Daniela
+
+# ============================================================
+# PERFIL DOCKER
+# ============================================================
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  
+  datasource:
+    url: jdbc:mysql://mysql:3306/catalogo_db?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+  
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
