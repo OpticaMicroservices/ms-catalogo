@@ -12,4 +12,9 @@ spring:
         max-attempts: 3
         initial-interval: 1000
         max-interval: 3000
+  security:
+    oauth2:
+          resourceserver:
+            jwt:
+              issuer-uri: http://localhost:8080/realms/mycompany-microservices-realm
 
