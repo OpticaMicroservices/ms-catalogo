@@ -27,10 +27,6 @@
     <dependencies>
 
         <!-- ========== SPRING BOOT STARTERS ========== -->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-        </dependency>
 
         <!-- WEB: Para crear API REST -->
         <dependency>
@@ -98,10 +94,10 @@
 
         <!-- ========== BASE DE DATOS ========== -->
 
-        <!-- MYSQL DRIVER -->
+        <!-- POSTGRESQL DRIVER -->
         <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
 

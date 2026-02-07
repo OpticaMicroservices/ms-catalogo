@@ -1,33 +1,39 @@
 # ============================================================
-# CONFIGURACIÓN LOCAL DE MS-CATALOGO
-# Esta configuración se usa cuando NO hay Config Server disponible
+# CONFIGURACIÓN LOCAL DE MS-CATALOGO CON POSTGRESQL
 # ============================================================
 
 server:
   port: 8081
 
 spring:
-  # ========== BASE DE DATOS ==========
+  # ========== BASE DE DATOS POSTGRESQL ==========
   datasource:
-    url: jdbc:mysql://localhost:3306/catalogo_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: Konecta1234
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:postgresql://localhost:5432/visum_optica
+    username: postgres
+    password: postgres  # Cambia esto según tu configuración
+    driver-class-name: org.postgresql.Driver
+
     hikari:
       maximum-pool-size: 10
       minimum-idle: 5
       connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
-  # ========== JPA/HIBERNATE ==========
+  # ========== JPA/HIBERNATE PARA POSTGRESQL ==========
   jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: update  # update, validate, create, none
     show-sql: true
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
+        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
         use_sql_comments: true
+        jdbc:
+          lob:
+            non_contextual_creation: true  # Importante para PostgreSQL
 
   # ========== RABBITMQ ==========
   rabbitmq:
@@ -47,7 +53,7 @@ spring:
 # ========== EUREKA CLIENT ==========
 eureka:
   client:
-    enabled: true  # Cambiar a true cuando Eureka Server esté disponible
+    enabled: true
     service-url:
       defaultZone: http://localhost:8761/eureka/
     fetch-registry: true
@@ -105,11 +111,11 @@ spring:
   config:
     activate:
       on-profile: docker
-  
+
   datasource:
-    url: jdbc:mysql://mysql:3306/catalogo_db?useSSL=false&serverTimezone=UTC
-    username: root
-    password: root
+    url: jdbc:postgresql://postgres:5432/visum_optica
+    username: postgres
+    password: postgres
   
   rabbitmq:
     host: rabbitmq
