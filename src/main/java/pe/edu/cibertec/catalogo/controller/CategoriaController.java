@@ -18,7 +18,6 @@ import java.util.List;
 @RequestMapping("/api/categorias")
 @RequiredArgsConstructor
 @Tag(name = "Categorías", description = "Gestión de categorías de productos")
-
 public class CategoriaController {
 
     private final CategoriaService categoriaService;
